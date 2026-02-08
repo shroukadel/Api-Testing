@@ -22,7 +22,7 @@ import org.openqa.selenium.Keys as Keys
 //Get Single Post
 def response = WS.sendRequest(findTestObject('Get Single Post'))
 
-// Check Status code = 200
+// Check Status code = 200.
 WS.verifyResponseStatusCode(response, 200)
 
 // Check id = 1
