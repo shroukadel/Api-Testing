@@ -18,33 +18,15 @@ import internal.GlobalVariable as GlobalVariable
 import org.openqa.selenium.Keys as Keys
 import groovy.json.JsonSlurper as JsonSlurper
 
-response = WS.sendRequest(findTestObject('Get All Posts'))
 
-// Check Status code = 200
+response = WS.sendRequest(findTestObject('API/Delete Post'))
+
 WS.verifyResponseStatusCode(response, 200)
 
-// Check ResonseTime < 2000
-def ResonseTime = response.getElapsedTime()
-
-WS.verifyLessThan(ResonseTime, 2000)
-
 def ResponseText = response.getResponseText( )// returns the response body as a String
-    
+
 def jsonslurper = new JsonSlurper()
 
 def jsonResponse = jsonslurper.parseText(ResponseText) // Convert a JSON String into a Groovy object (List or Map) so we can read and validate it.
-    
 
-// Check Each user has :Id,UserId,Title and Body
-
-//Check that Response is an array
-assert jsonResponse instanceof List : 'Response is NOT an array'
-
-
-for (element in jsonResponse) {
-assert jsonResponse.id != null : 'Response doesn\'t contain id '  //assert condition : "Optional failure message"//
-
-assert jsonResponse.title != null : 'Response doesn\'t contain title'
-
-assert jsonResponse.body != null : 'Response doesn\'t contain body'}
-
+assert jsonResponse.size()==0 : 'Response body is not empty'

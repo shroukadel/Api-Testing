@@ -3,7 +3,6 @@ import static com.kms.katalon.core.testcase.TestCaseFactory.findTestCase
 import static com.kms.katalon.core.testdata.TestDataFactory.findTestData
 import static com.kms.katalon.core.testobject.ObjectRepository.findTestObject
 import static com.kms.katalon.core.testobject.ObjectRepository.findWindowsObject
-import javax.xml.ws.Response as Response
 import com.kms.katalon.core.checkpoint.Checkpoint as Checkpoint
 import com.kms.katalon.core.cucumber.keyword.CucumberBuiltinKeywords as CucumberKW
 import com.kms.katalon.core.mobile.keyword.MobileBuiltInKeywords as Mobile
@@ -15,26 +14,19 @@ import com.kms.katalon.core.testobject.TestObject as TestObject
 import com.kms.katalon.core.webservice.keyword.WSBuiltInKeywords as WS
 import com.kms.katalon.core.webui.keyword.WebUiBuiltInKeywords as WebUI
 import com.kms.katalon.core.windows.keyword.WindowsBuiltinKeywords as Windows
-import groovy.json.JsonSlurper as JsonSlurper
 import internal.GlobalVariable as GlobalVariable
 import org.openqa.selenium.Keys as Keys
+import groovy.json.JsonSlurper as JsonSlurper
 
-//Get Single Post
-def response = WS.sendRequest(findTestObject('Get Single Post'))
+response = WS.sendRequest(findTestObject('API/Create Post'))
 
-// Check Status code = 200.
-WS.verifyResponseStatusCode(response, 200)
+WS.verifyResponseStatusCode(response, 201)
 
-// Check id = 1
-WS.verifyElementPropertyValue(response, 'id', 1)
+def RespText= response.getResponseText()
 
-// Check Title is not empty
-def ResponseText = response.getResponseText() // returns the response body as a String
+def jsonslurper= new JsonSlurper()
 
-def jsonslurper = new JsonSlurper()
+def RespBody= jsonslurper.parseText(RespText)
 
-def jsonResponse = jsonslurper.parseText(ResponseText) // Convert a JSON String into a Groovy object (List or Map) so we can read and validate it.
- 
-
-assert jsonResponse.title != null : 'Response doesn\'t contain title'
+assert RespBody.id !=null : 'Post Id is not returned in the response'
 
